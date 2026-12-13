@@ -1,17 +1,14 @@
-
 class Solution {
-    public int maximum69Number (int num) {
+    public int maximum69Number(int num) {
+        char[] digits = String.valueOf(num).toCharArray();
 
-        char[] arr = String.valueOf(num).toCharArray();
-
-        for (int i = 0; i < arr.length; i++) {
-
-            if (arr[i] == '6') {
-                arr[i] = '9';
-                break;
+        for (int i = 0; i < digits.length; i++) {
+            if (digits[i] == '6') {
+                digits[i] = '9';
+                break; // Only change at most one digit
             }
         }
 
-        return Integer.parseInt(new String(arr));
+        return Integer.parseInt(new String(digits));
     }
 }
